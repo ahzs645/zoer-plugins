@@ -12,7 +12,8 @@ describe("workspace bridge", () => {
     let polls = 0;
     const fake = host((method) => {
       if (method === "action") return { run: { id: "run-1", status: "pending" }, created: true };
-      if (method === "run") return ++polls < 2 ? { id: "run-1", status: "running" } : { id: "run-1", status: "succeeded", output: { queued: [] } };
+      // The host wraps the run, as GET /workspace/runs/:runId does.
+      if (method === "run") return { run: ++polls < 2 ? { id: "run-1", status: "running" } : { id: "run-1", status: "succeeded", output: { queued: [] } } };
       throw new Error(method);
     });
     await expect(createBridge(fake, { pollMs: 1 }).readState(endpoint)).resolves.toEqual({ queued: [] } as never);
@@ -20,10 +21,15 @@ describe("workspace bridge", () => {
   });
 
   test("settings and cancel go through action.request; a declined approval is an error", async () => {
-    const fake = host((method) => method === "action.request" ? { runId: "run-2" } : { id: "run-2", status: "cancelled", error: null });
+    const fake = host((method) => method === "action.request" ? { runId: "run-2" } : { run: { id: "run-2", status: "cancelled", error: null } });
     const bridge = createBridge(fake, { pollMs: 1 });
     await expect(bridge.cancelJob(endpoint, "job_1")).rejects.toThrow("The request was not approved.");
     expect(fake.calls[0]).toEqual(["action.request", { actionId: "transcription.cancel", input: { endpointId: "ep_1", generation: "gen-1", jobId: "job_1" } }]);
+  });
+
+  test("an unwrapped or missing run is an error, not an endless poll", async () => {
+    const fake = host((method) => method === "action" ? { run: { id: "run-3" } } : { id: "run-3", status: "succeeded" });
+    await expect(createBridge(fake, { pollMs: 1 }).readState(endpoint)).rejects.toThrow("Zoer returned no run for this request.");
   });
 
   test("connections are endpoints of alias workspace", async () => {

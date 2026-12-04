@@ -1,7 +1,7 @@
 {
   "id": "meeting-transcription",
   "name": "Meeting transcription",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "Zoer contributors",
   "description": "Connect Societyer meeting recordings to a dedicated WhisperX worker. Review the queue, processing status and model settings; transcripts return to Societyer for approval.",
   "type": "integration",

@@ -21,7 +21,10 @@ export function createBridge(host: NativeHost, options: { pollMs?: number; timeo
     const deadline = Date.now() + timeoutMs;
     let delay = options.pollMs ?? 400;
     for (;;) {
-      const run = await host.request("run", { id }) as PluginWorkspaceRun;
+      // Zoer answers `run` with `{ run }` (GET /api/extensions/:id/workspace/runs/:runId).
+      const answer = await host.request("run", { id }) as { run?: PluginWorkspaceRun } | undefined;
+      const run = answer?.run;
+      if (!run?.status) throw new Error("Zoer returned no run for this request.");
       if (TERMINAL.has(run.status)) {
         if (run.status === "succeeded") return run.output;
         if (run.status === "cancelled") throw new Error(run.error || "The request was not approved.");
