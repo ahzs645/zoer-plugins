@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@zoer/plugin-contracts": "0.2.1"
+    "@zoer/plugin-contracts": "0.3.0"
   }
 }
