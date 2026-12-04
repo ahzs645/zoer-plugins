@@ -1,0 +1,20 @@
+{
+  "name": "@zoer-plugins/meeting-transcription",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "zoer": {
+    "pythonTests": ["processor"]
+  },
+  "dependencies": {
+    "@zoer/api-types": "0.1.0",
+    "@zoer/plugin-sdk": "0.1.0",
+    "@zoer/plugin-ui": "0.1.0",
+    "lucide-react": "^1.71.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "5.107.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

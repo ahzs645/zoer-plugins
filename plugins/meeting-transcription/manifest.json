@@ -1,0 +1,247 @@
+{
+  "id": "meeting-transcription",
+  "name": "Meeting transcription",
+  "version": "0.2.0",
+  "author": "Zoer contributors",
+  "description": "Connect Societyer meeting recordings to a dedicated WhisperX worker. Review the queue, processing status and model settings; transcripts return to Societyer for approval.",
+  "type": "integration",
+  "integration": {
+    "apiVersion": "1",
+    "permissions": [
+      "workspace:native"
+    ],
+    "networkAllowlist": [
+      "workers.dev"
+    ],
+    "requiredEndpoints": [
+      {
+        "alias": "workspace",
+        "purpose": "Read a Societyer workspace's transcription queue, change its processing defaults and cancel jobs.",
+        "multiple": true,
+        "maxEndpoints": 20,
+        "hostPattern": "*.*.workers.dev",
+        "pathPrefix": "/",
+        "keyScheme": "bearer",
+        "keyPattern": "^[a-f0-9]{64}$",
+        "maxBodyBytes": 8192,
+        "probe": {
+          "path": "meeting-transcription",
+          "method": "POST",
+          "body": {
+            "operation": "status",
+            "data": {}
+          },
+          "expect": {
+            "protocol": 1
+          },
+          "identityField": "connection.id"
+        },
+        "routes": [
+          {
+            "path": "meeting-transcription",
+            "methods": [
+              "POST"
+            ],
+            "effect": "external_write",
+            "bodyOperation": {
+              "field": "operation",
+              "effects": {
+                "status": "read",
+                "settings": "external_write",
+                "cancel": "external_write"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "workspace": {
+      "title": "Meeting transcription",
+      "icon": "puzzle",
+      "surfaceIds": [],
+      "native": {
+        "module": "native/index.js",
+        "style": "native/style.css"
+      }
+    },
+    "actions": [
+      {
+        "id": "transcription.status",
+        "title": "Read transcription queue",
+        "description": "Read one connected Societyer workspace's worker heartbeat, processing defaults and recent jobs. Pairing keys and recording contents are never returned.",
+        "effect": "read",
+        "approval": "never",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/transcription.js"
+        },
+        "requiredCapabilities": [
+          "network-egress"
+        ],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "endpointId"
+          ],
+          "properties": {
+            "endpointId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "title": "Workspace connection"
+            },
+            "generation": {
+              "type": "string",
+              "maxLength": 128,
+              "title": "Connection key generation"
+            }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 75000,
+          "maxOutputBytes": 262144,
+          "maxNetworkRequests": 1
+        },
+        "idempotent": true
+      },
+      {
+        "id": "transcription.settings",
+        "title": "Change processing defaults",
+        "description": "Change the model, language, device, batch size and speaker settings Societyer snapshots into newly queued jobs.",
+        "effect": "external_write",
+        "approval": "always",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/transcription.js"
+        },
+        "requiredCapabilities": [
+          "network-egress"
+        ],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "endpointId",
+            "settings"
+          ],
+          "properties": {
+            "endpointId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "title": "Workspace connection"
+            },
+            "generation": {
+              "type": "string",
+              "maxLength": 128,
+              "title": "Connection key generation"
+            },
+            "settings": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "model",
+                "language",
+                "device",
+                "batchSize",
+                "diarize"
+              ],
+              "properties": {
+                "model": {
+                  "type": "string",
+                  "enum": [
+                    "tiny",
+                    "base",
+                    "small",
+                    "medium",
+                    "large-v3",
+                    "large-v3-turbo"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "pattern": "^(auto|[a-z]{2,3}(-[A-Za-z0-9]{2,8})?)$"
+                },
+                "device": {
+                  "type": "string",
+                  "enum": [
+                    "cpu",
+                    "cuda"
+                  ]
+                },
+                "batchSize": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "diarize": {
+                  "type": "boolean"
+                },
+                "minSpeakers": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "maxSpeakers": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                }
+              }
+            }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 75000,
+          "maxOutputBytes": 65536,
+          "maxNetworkRequests": 1
+        },
+        "idempotent": true
+      },
+      {
+        "id": "transcription.cancel",
+        "title": "Cancel a transcription job",
+        "description": "Cancel one queued, running or ready job in Societyer. The worker stops at its next heartbeat.",
+        "effect": "external_write",
+        "approval": "always",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/transcription.js"
+        },
+        "requiredCapabilities": [
+          "network-egress"
+        ],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "endpointId",
+            "jobId"
+          ],
+          "properties": {
+            "endpointId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "title": "Workspace connection"
+            },
+            "generation": {
+              "type": "string",
+              "maxLength": 128,
+              "title": "Connection key generation"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "title": "Job"
+            }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 75000,
+          "maxOutputBytes": 65536,
+          "maxNetworkRequests": 1
+        },
+        "idempotent": false
+      }
+    ]
+  }
+}
