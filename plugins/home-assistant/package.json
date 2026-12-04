@@ -1,0 +1,17 @@
+{
+  "name": "@zoer-plugins/home-assistant",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@zoer/api-types": "0.2.1",
+    "@zoer/plugin-sdk": "0.2.1",
+    "@zoer/plugin-ui": "0.2.1",
+    "lucide-react": "^1.71.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "5.107.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

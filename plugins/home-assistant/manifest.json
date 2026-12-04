@@ -1,0 +1,141 @@
+{
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "version": "0.2.0",
+  "author": "Zoer contributors",
+  "description": "Connect your home in Zoer. Inspect live entities and available updates, control lights, switches and automations, and review supported updates before installing. In chats that reference this plugin: run home.inspect first and take entity IDs and exact update versions from its result; change something only when the person asked for that change, one entity per action; never ask for the Home Assistant token in chat. An accepted action is not a finished one, so inspect again to verify the new state or installed version, and never retry a failed write.",
+  "type": "integration",
+  "integration": {
+    "apiVersion": "1",
+    "permissions": [
+      "workspace:native"
+    ],
+    "networkAllowlist": [],
+    "requiredEndpoints": [
+      {
+        "alias": "home",
+        "purpose": "Read your Home Assistant's entity states, services and updates, and call the on/off and update-install services you approve.",
+        "pathPrefix": "/api/",
+        "keyScheme": "bearer",
+        "keyPattern": "^[\\x21-\\x7e]{16,4096}$",
+        "localNetwork": true,
+        "maxBodyBytes": 4096,
+        "probe": "config",
+        "routes": [
+          { "path": "config", "methods": ["GET"], "effect": "read" },
+          { "path": "states", "methods": ["GET"], "effect": "read" },
+          { "path": "states/{name}", "methods": ["GET"], "effect": "read" },
+          { "path": "services", "methods": ["GET"], "effect": "read" },
+          { "path": "services/{slug}/{slug}", "methods": ["POST"], "effect": "external_write" }
+        ]
+      }
+    ],
+    "workspace": {
+      "title": "Home Assistant",
+      "icon": "home",
+      "surfaceIds": [],
+      "native": {
+        "module": "native/index.js",
+        "style": "native/style.css"
+      }
+    },
+    "actions": [
+      {
+        "id": "home.inspect",
+        "title": "Inspect Home Assistant",
+        "description": "Read the connected Home Assistant: its version, live entity states (ID, state, last update and a few safe attributes such as friendly name, unit and update versions), available updates, loaded integrations of interest and the names of the services it exposes. Pass query to filter entities by entity ID or friendly name; at most 200 entities are returned unless limit says otherwise, and matchedEntities and truncated tell you when to narrow the query. Use the entity IDs and exact latest_version values from this result for home.switch and home.update.install. Entity states are not a physical-device count and do not verify device behaviour. The access token is never returned; never ask for it in chat.",
+        "effect": "read",
+        "approval": "never",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/home.js"
+        },
+        "requiredCapabilities": [
+          "network-egress"
+        ],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "query": { "type": "string", "maxLength": 200, "title": "Entity ID or name filter" },
+            "limit": { "type": "integer", "minimum": 1, "maximum": 5000, "title": "Most entities to return (default 200)" },
+            "endpointId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$", "title": "Connection" },
+            "generation": { "type": "string", "maxLength": 128, "title": "Connection token generation" }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 60000,
+          "maxOutputBytes": 8388608,
+          "maxNetworkRequests": 3,
+          "maxNetworkResponseBytes": 8388608
+        },
+        "idempotent": true
+      },
+      {
+        "id": "home.switch",
+        "title": "Turn a Home Assistant entity on or off",
+        "description": "Turn one light, switch, input boolean or automation on or off (operation turn_on or turn_off), only when the person asked for that change. Take entityId from home.inspect. Right before the call Zoer re-reads the entity and refuses when it no longer exists, is unavailable or unknown, or Home Assistant does not expose that service. The person approves each call in Zoer. Home Assistant accepting the call does not prove the device changed: inspect again to verify, and never retry a failed call.",
+        "effect": "external_write",
+        "approval": "always",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/home.js"
+        },
+        "requiredCapabilities": [
+          "network-egress"
+        ],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entityId", "operation"],
+          "properties": {
+            "entityId": { "type": "string", "pattern": "^(light|switch|input_boolean|automation)\\.[a-z0-9_]+$", "maxLength": 128, "title": "Entity" },
+            "operation": { "type": "string", "enum": ["turn_on", "turn_off"], "title": "Operation" },
+            "endpointId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$", "title": "Connection" },
+            "generation": { "type": "string", "maxLength": 128, "title": "Connection token generation" }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 60000,
+          "maxOutputBytes": 65536,
+          "maxNetworkRequests": 3,
+          "maxNetworkResponseBytes": 8388608
+        },
+        "idempotent": false
+      },
+      {
+        "id": "home.update.install",
+        "title": "Install a Home Assistant update",
+        "description": "Install one available update (an update.* entity) at exactly expectedVersion, the latest_version home.inspect reported. Only when the person asked to install it: listing updates is not a request to install them. The device or Home Assistant may restart; set backup to true to request the integration's own backup when it supports one, otherwise make sure a recovery backup exists first. Right before the call Zoer re-reads the entity and refuses when the update is not on, is already in progress, no longer offers exactly expectedVersion, lacks install support, or cannot back up when backup is requested. The person approves each install in Zoer. Acceptance does not mean the update finished: inspect again later to verify the installed version, and never retry a failed install.",
+        "effect": "external_write",
+        "approval": "always",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/home.js"
+        },
+        "requiredCapabilities": [
+          "network-egress"
+        ],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entityId", "expectedVersion"],
+          "properties": {
+            "entityId": { "type": "string", "pattern": "^update\\.[a-z0-9_]+$", "maxLength": 128, "title": "Update entity" },
+            "expectedVersion": { "type": "string", "minLength": 1, "maxLength": 256, "title": "Version to install" },
+            "backup": { "type": "boolean", "title": "Request the integration's backup first" },
+            "endpointId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$", "title": "Connection" },
+            "generation": { "type": "string", "maxLength": 128, "title": "Connection token generation" }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 60000,
+          "maxOutputBytes": 65536,
+          "maxNetworkRequests": 3,
+          "maxNetworkResponseBytes": 8388608
+        },
+        "idempotent": false
+      }
+    ]
+  }
+}

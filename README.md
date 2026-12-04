@@ -4,6 +4,7 @@ Plugins for Zoer, each released on its own as a GitHub Release `<plugin-id>-v<ve
 
 | Plugin | What it is |
 |---|---|
+| [`home-assistant`](plugins/home-assistant) | Live entities, on/off controls and reviewed update installs for a Home Assistant on your network. Native workspace, isolated worker, `localNetwork` endpoint. |
 | [`hub-explorer`](plugins/hub-explorer) | Search Hugging Face models and datasets through Zoer's Hugging Face adapter. Isolated worker. |
 | [`hugging-face`](plugins/hugging-face) | The official `hf` CLI as an optional terminal tool on Zoer computers. Declarative `ai-provider` manifest, no code. |
 | [`meeting-transcription`](plugins/meeting-transcription) | Societyer's transcription queue and settings, plus the WhisperX processor that runs on a separate server. Native workspace, isolated worker, endpoint connections. |
