@@ -1,0 +1,131 @@
+{
+  "id": "hub-explorer",
+  "name": "Hub Explorer",
+  "version": "0.1.1",
+  "description": "Search Hugging Face models and datasets.",
+  "author": "Zoer",
+  "type": "integration",
+  "integration": {
+    "apiVersion": "1",
+    "actions": [
+      {
+        "id": "models.search",
+        "title": "Search models",
+        "description": "Find Hugging Face models using the configured Hub adapter.",
+        "effect": "read",
+        "approval": "never",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/search.js"
+        },
+        "requiredCapabilities": [
+          "runtime-resources"
+        ],
+        "requiredAdapters": [
+          {
+            "alias": "hub",
+            "purpose": "Read Hub search results.",
+            "adapterId": "hugging-face",
+            "operations": [
+              "models.list"
+            ]
+          }
+        ],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "search": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Search"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 5,
+              "title": "Result limit"
+            }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 60000,
+          "maxOutputBytes": 262144
+        },
+        "idempotent": true
+      },
+      {
+        "id": "datasets.search",
+        "title": "Search datasets",
+        "description": "Find Hugging Face datasets using the configured Hub adapter.",
+        "effect": "read",
+        "approval": "never",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/search.js"
+        },
+        "requiredCapabilities": [
+          "runtime-resources"
+        ],
+        "requiredAdapters": [
+          {
+            "alias": "hub",
+            "purpose": "Read Hub search results.",
+            "adapterId": "hugging-face",
+            "operations": [
+              "datasets.list"
+            ]
+          }
+        ],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "search": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Search"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 5,
+              "title": "Result limit"
+            }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 60000,
+          "maxOutputBytes": 262144
+        },
+        "idempotent": true
+      }
+    ],
+    "ui": [
+      {
+        "id": "models-search",
+        "title": "Search models",
+        "placement": "dashboard",
+        "renderer": "schema-form",
+        "actionId": "models.search"
+      },
+      {
+        "id": "datasets-search",
+        "title": "Search datasets",
+        "placement": "dashboard",
+        "renderer": "schema-form",
+        "actionId": "datasets.search"
+      }
+    ],
+    "workspace": {
+      "title": "Hub Explorer",
+      "icon": "database",
+      "surfaceIds": [
+        "models-search",
+        "datasets-search"
+      ]
+    }
+  }
+}

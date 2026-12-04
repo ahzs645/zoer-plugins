@@ -18,6 +18,13 @@
         "typescript": "^5.7.0",
       },
     },
+    "plugins/hub-explorer": {
+      "name": "@zoer-plugins/hub-explorer",
+      "version": "0.1.1",
+      "dependencies": {
+        "@zoer/plugin-sdk": "0.1.0",
+      },
+    },
   },
   "overrides": {
     "@zoer/api-types": "file:vendor/sdk/zoer-api-types-0.1.0.tgz",
@@ -92,6 +99,8 @@
     "@typescript/native-preview-win32-arm64": ["@typescript/native-preview-win32-arm64@7.0.0-dev.20260707.2", "", { "os": "win32", "cpu": "arm64" }, "sha512-SsAwfhyHJ1akgBc+99z4+hwdbHsdWaKB8EwCNIMA6JfSLMeUjffrYvxu+vfMyxVtOVOz7RrRXRoiDiu4a2sCtg=="],
 
     "@typescript/native-preview-win32-x64": ["@typescript/native-preview-win32-x64@7.0.0-dev.20260707.2", "", { "os": "win32", "cpu": "x64" }, "sha512-DL4u27stv0fo71sVhOzHSwE+YMZsbBijVI+kg5dLDLilSH79WFTJ8RSQ46vJrCMt+Gjlv/JOZP1PuLJDfioYeQ=="],
+
+    "@zoer-plugins/hub-explorer": ["@zoer-plugins/hub-explorer@workspace:plugins/hub-explorer"],
 
     "@zoer/api-types": ["@zoer/api-types@vendor/sdk/zoer-api-types-0.1.0.tgz", {}, "sha512-usy7RqEBx/z7KFYfX6EE0sv0OlJxG6zagvCNJ+voAGvfEqxIhQZEpru/IlUcOvx1+ucto+S1gazN+rjYngWy0g=="],
 
