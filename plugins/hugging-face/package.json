@@ -1,0 +1,9 @@
+{
+  "name": "@zoer-plugins/hugging-face",
+  "version": "1.0.3",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@zoer/plugin-contracts": "0.1.0"
+  }
+}

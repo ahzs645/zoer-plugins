@@ -1,0 +1,23 @@
+{
+  "id": "hugging-face",
+  "name": "Hugging Face Hub CLI",
+  "version": "1.0.3",
+  "description": "Adds the official Hugging Face Hub CLI and its version-matched agent skill as an optional terminal tool for Zoer computers.",
+  "author": "Zoer",
+  "type": "ai-provider",
+  "aiProvider": {
+    "id": "hugging-face",
+    "label": "Hugging Face Hub CLI",
+    "installCommand": "curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh && UV_PYTHON_INSTALL_DIR=/opt/huggingface-cli/python UV_TOOL_DIR=/opt/huggingface-cli/tools UV_TOOL_BIN_DIR=/usr/local/bin uv tool install --force --python 3.12 huggingface_hub && runuser -u kasm-user -- env HOME=/home/kasm-user /usr/local/bin/hf skills add hf-cli --global --claude --force",
+    "versionCommand": "hf version",
+    "authCommand": "if hf auth whoami >/dev/null 2>&1; then printf '{\"authenticated\":true,\"authLabel\":\"Hugging Face account\"}\\n'; else printf '{\"authenticated\":false}\\n'; fi",
+    "authHint": "Open the terminal and run `hf auth login`, then paste a Hugging Face user access token. The token stays in this computer's Hugging Face configuration.",
+    "chatRuntime": false,
+    "setupCommand": "hf auth login",
+    "setupDetails": [
+      "Zoer installs the official `huggingface_hub` package in an isolated Python environment and adds its version-matched `hf-cli` skill for Agent Skills-compatible tools.",
+      "Run `hf skills list` to discover official workflow skills, then `hf skills add <name> --global --claude` to install only the ones this computer needs.",
+      "Hugging Face CLI is terminal-only in Zoer; Hosted API remains the active chat runtime."
+    ]
+  }
+}
