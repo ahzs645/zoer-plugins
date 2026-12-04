@@ -18,9 +18,6 @@ mock.module("@zoer/plugin-ui/controls", () => ({
   Stat: ({ label, value }: { label: string; value: ReactNode }) => <span>{label}: {value}</span>,
   StatGrid: pass,
   StatusBadge: ({ children }: { children: ReactNode }) => <span>{children}</span>,
-  // Unused here; `bun run test` runs every plugin's tests in one process, where module mocks are shared.
-  Select: ({ children }: { children?: ReactNode }) => <select>{children}</select>,
-  selectClass: () => "", fieldLabelClass: "",
 }));
 mock.module("@zoer/plugin-ui/workspace", () => ({
   PluginPage: ({ title, tabs, actions, children }: { title: string; tabs?: ReactNode; actions?: Array<{ label: string }>; children: ReactNode }) => <main><h1>{title}</h1>{actions?.map(action => <button key={action.label}>{action.label}</button>)}{tabs}{children}</main>,

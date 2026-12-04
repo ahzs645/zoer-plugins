@@ -12,7 +12,7 @@
     "sdk": "bun scripts/sdk-source.ts",
     "typecheck": "tsgo --noEmit",
     "typecheck:tsc": "tsc --noEmit",
-    "test": "bun test && bun scripts/python-tests.ts",
+    "test": "bun test --isolate && bun scripts/python-tests.ts",
     "check": "bun scripts/check.ts",
     "conformance": "bun scripts/conformance.ts",
     "hygiene": "bun scripts/hygiene.ts"
