@@ -1,7 +1,7 @@
 {
   "id": "hub-explorer",
   "name": "Hub Explorer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search Hugging Face models and datasets.",
   "author": "Zoer",
   "type": "integration",

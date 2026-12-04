@@ -1,9 +1,9 @@
 {
   "name": "@zoer-plugins/hub-explorer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@zoer/plugin-sdk": "0.2.0"
+    "@zoer/plugin-sdk": "0.2.1"
   }
 }

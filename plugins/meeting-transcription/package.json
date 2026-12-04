@@ -1,6 +1,6 @@
 {
   "name": "@zoer-plugins/meeting-transcription",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "zoer": {
@@ -9,9 +9,9 @@
     ]
   },
   "dependencies": {
-    "@zoer/api-types": "0.2.0",
-    "@zoer/plugin-sdk": "0.2.0",
-    "@zoer/plugin-ui": "0.2.0",
+    "@zoer/api-types": "0.2.1",
+    "@zoer/plugin-sdk": "0.2.1",
+    "@zoer/plugin-ui": "0.2.1",
     "lucide-react": "^1.71.0"
   },
   "devDependencies": {
