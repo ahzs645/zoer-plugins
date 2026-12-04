@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "tag": "sdk-v0.1.0",
+  "packages": [
+    {
+      "name": "@zoer/api-types",
+      "version": "0.1.0",
+      "file": "zoer-api-types-0.1.0.tgz",
+      "sha256": "55e9d53c9aa18b472b3e0a15b3e1355e644305b119f2ed6e11ed4dbc85a2c0d4",
+      "size": 64830,
+      "dependencies": {}
+    },
+    {
+      "name": "@zoer/plugin-contracts",
+      "version": "0.1.0",
+      "file": "zoer-plugin-contracts-0.1.0.tgz",
+      "sha256": "41b93759ed737e69a8f5334211f9d22eede0a72a4a9a3b78045f1b07c4a9ec88",
+      "size": 33119,
+      "dependencies": {
+        "@zoer/api-types": "0.1.0",
+        "ajv": "^8.20.0"
+      }
+    },
+    {
+      "name": "@zoer/plugin-sdk",
+      "version": "0.1.0",
+      "file": "zoer-plugin-sdk-0.1.0.tgz",
+      "sha256": "961a3cb657b57c0281095c8da5b102d551206c7d69466c343555279ecfd5a386",
+      "size": 25399,
+      "dependencies": {
+        "@zoer/api-types": "0.1.0",
+        "@zoer/plugin-contracts": "0.1.0"
+      }
+    },
+    {
+      "name": "@zoer/plugin-cli",
+      "version": "0.1.0",
+      "file": "zoer-plugin-cli-0.1.0.tgz",
+      "sha256": "f270e79e03fd7cd2e3ef6798a168adf2bd8ed2c33fff301405798414cd6973b2",
+      "size": 11847,
+      "dependencies": {
+        "@zoer/plugin-contracts": "0.1.0",
+        "@zoer/plugin-sdk": "0.1.0"
+      }
+    },
+    {
+      "name": "@zoer/plugin-ui",
+      "version": "0.1.0",
+      "file": "zoer-plugin-ui-0.1.0.tgz",
+      "sha256": "e100f880b91a81f01e5e571333bb6fbe575cacc84da4aee8509a81fbc70a92cf",
+      "size": 2489,
+      "dependencies": {}
+    }
+  ]
+}

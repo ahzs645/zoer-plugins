@@ -1,0 +1,40 @@
+{
+  "name": "zoer-plugins",
+  "private": true,
+  "type": "module",
+  "description": "Zoer plugins, each released separately as <id>-v<version>.",
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "plugins/*"
+  ],
+  "scripts": {
+    "plugin": "bun scripts/plugin.ts",
+    "sdk": "bun scripts/sdk-source.ts",
+    "typecheck": "tsgo --noEmit",
+    "typecheck:tsc": "tsc --noEmit",
+    "test": "bun test && bun scripts/python-tests.ts",
+    "check": "bun scripts/check.ts",
+    "conformance": "bun scripts/conformance.ts",
+    "hygiene": "bun scripts/hygiene.ts"
+  },
+  "overrides": {
+    "@zoer/api-types": "file:vendor/sdk/zoer-api-types-0.1.0.tgz",
+    "@zoer/plugin-contracts": "file:vendor/sdk/zoer-plugin-contracts-0.1.0.tgz",
+    "@zoer/plugin-sdk": "file:vendor/sdk/zoer-plugin-sdk-0.1.0.tgz",
+    "@zoer/plugin-cli": "file:vendor/sdk/zoer-plugin-cli-0.1.0.tgz",
+    "@zoer/plugin-ui": "file:vendor/sdk/zoer-plugin-ui-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/bun": "^1.4.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@zoer/api-types": "0.1.0",
+    "@zoer/plugin-cli": "0.1.0",
+    "es-module-lexer": "^2.3.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.7.0"
+  }
+}

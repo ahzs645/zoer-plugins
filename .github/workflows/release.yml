@@ -1,0 +1,62 @@
+# Publishes one plugin as a GitHub Release. Push a tag <plugin-id>-v<version>
+# (for example meeting-transcription-v0.2.0) whose version matches the plugin's
+# manifest.json and package.json. The release carries <id>-<version>.zip and the
+# zoer-plugin.json descriptor Zoer installs from.
+#
+# Signing: when ZOER_PLUGIN_SIGNING_KEY (Ed25519 private key, PEM) and
+# ZOER_PLUGIN_KEY_ID are both set, the package is signed; add the matching public
+# key under Extensions → Trusted signing keys in Zoer. Without them the release is
+# unsigned (a warning is shown); one secret without the other fails.
+#
+# sdk-v* tags carry SDK tarballs (see README) and are not built here.
+name: Release plugin
+
+on:
+  push:
+    tags: ["*-v*", "!sdk-v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Resolve the plugin from the tag
+        id: tag
+        run: bun scripts/release-tag.ts "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+      - run: bun run sdk check
+      - run: bun run typecheck
+      - run: bun run plugin "${{ steps.tag.outputs.id }}" test
+      - run: bun run check "${{ steps.tag.outputs.id }}"
+      - name: Package and sign
+        env:
+          ZOER_PLUGIN_SIGNING_KEY: ${{ secrets.ZOER_PLUGIN_SIGNING_KEY }}
+          ZOER_PLUGIN_KEY_ID: ${{ secrets.ZOER_PLUGIN_KEY_ID }}
+          PLUGIN: ${{ steps.tag.outputs.id }}
+        run: |
+          if [ -z "$ZOER_PLUGIN_SIGNING_KEY" ] && [ -z "$ZOER_PLUGIN_KEY_ID" ]; then
+            echo "::warning::Signing secrets are not set; publishing an unsigned package."
+          fi
+          # The CLI refuses a lone key or key ID instead of publishing unsigned.
+          bun run plugin "$PLUGIN" release
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLUGIN: ${{ steps.tag.outputs.id }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          # Not marked latest: each plugin has its own releases, so Zoer installs by tag.
+          gh release create "$GITHUB_REF_NAME" plugins/"$PLUGIN"/dist/release/* \
+            --verify-tag --latest=false --title "$PLUGIN $VERSION" \
+            --notes "Install in Zoer from repository ${GITHUB_REPOSITORY}, tag ${GITHUB_REF_NAME}."

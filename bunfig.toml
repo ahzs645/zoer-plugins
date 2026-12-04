@@ -1,0 +1,7 @@
+[install]
+# One hoisted node_modules for every plugin, like Zoer's own workspace.
+linker = "hoisted"
+
+[test]
+# Python processors and built packages are not Bun test roots.
+pathIgnorePatterns = ["**/dist/**", "**/processor/**", "vendor/**"]

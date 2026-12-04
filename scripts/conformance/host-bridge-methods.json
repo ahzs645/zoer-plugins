@@ -1,0 +1,17 @@
+{
+  "$comment": "Fallback snapshot of the native bridge methods a Zoer host serves (PluginDashboard core methods + frontend/src/plugins/native-bridge-registry.ts modules). Used only while @zoer/api-types does not export the list; scripts/conformance.ts prefers the SDK export. Refresh it when the host adds a bridge module.",
+  "zoerCommit": "05764cea",
+  "methods": [
+    "navigation.read", "navigation.write", "appearance", "overlay", "state", "artifact.read", "artifact", "cancel", "run",
+    "schedules.read", "schedules.save", "models", "review.models", "api.request", "action.request", "action",
+    "connections.list", "connections.connect", "connections.disconnect",
+    "run.pause", "run.resume",
+    "filesets.list", "filesets.describe", "filesets.create", "filesets.put", "filesets.status", "filesets.seal", "filesets.delete", "filesets.download", "archive.create",
+    "crawl.status",
+    "credentials.open", "credentials.delegate",
+    "routes.list", "routes.rename", "routes.open",
+    "presets.list", "presets.save", "presets.delete", "runs.recent",
+    "endpoints.list", "endpoints.add", "endpoints.test", "endpoints.rename", "endpoints.rotateKey", "endpoints.remove"
+  ],
+  "prefixes": ["catalog.", "host."]
+}
