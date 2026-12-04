@@ -15,7 +15,7 @@ describe("home-assistant manifest", () => {
 
   test("declares exactly alias home on the local network, as the home-assistant.endpoint migration expects", () => {
     expect(manifest.integration.requiredEndpoints).toHaveLength(1);
-    expect(endpoint).toMatchObject({ alias: "home", pathPrefix: "/api/", keyScheme: "bearer", localNetwork: true, probe: "config" });
+    expect(endpoint).toMatchObject({ alias: "home", pathPrefix: "/api/", keyScheme: "bearer", localNetwork: true, probe: { path: "config", statusFields: ["version"] } });
     expect(endpoint.multiple).toBeUndefined();
     expect(endpoint.keyHeader).toBeUndefined();
     expect(endpoint.routes).toEqual([

@@ -20,7 +20,7 @@
         "keyPattern": "^[\\x21-\\x7e]{16,4096}$",
         "localNetwork": true,
         "maxBodyBytes": 4096,
-        "probe": "config",
+        "probe": { "path": "config", "statusFields": ["version"] },
         "routes": [
           { "path": "config", "methods": ["GET"], "effect": "read" },
           { "path": "states", "methods": ["GET"], "effect": "read" },

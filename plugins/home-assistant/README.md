@@ -50,5 +50,5 @@ Zoer used to ship Home Assistant as host code: `backend/src/home-assistant.ts`, 
 ## Limitations
 
 - Entity states are not a physical-device registry or a coordinator backup. Automation and dashboard editing, history charts and Zigbee coordinator migration are not automated. A replacement Zigbee coordinator needs the ZHA or Zigbee2MQTT backup and restore procedure, and it does not replace a Lutron Caséta hub.
-- Zoer keeps the whole `/api/config` probe answer as the endpoint's status. That answer includes the home's configured location. The workspace reads only `version` from it.
+- The probe lists `statusFields: ["version"]`, so Zoer saves only the version from the `/api/config` answer, not the home's configured location.
 - Based on the official [Home Assistant REST API](https://developers.home-assistant.io/docs/api/rest/) and [update entity features](https://developers.home-assistant.io/docs/core/entity/update/).
