@@ -1,14 +1,15 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packedFrom": "zoer sdk/",
-  "commit": "235ff1a93cf70df47351b675ca7b0e6abf44a808",
+  "commit": "97bfb145e2e32ef74de1c280eb497665648116cd",
   "dirty": false,
   "packer": "sdk/scripts/pack-release.ts",
+  "license": "MIT, Copyright (c) the Zoer authors (Zoer's sdk/). The tarballs carry no LICENSE file; the same MIT text is this repository's LICENSE.",
   "files": {
-    "zoer-api-types-0.1.0.tgz": "55e9d53c9aa18b472b3e0a15b3e1355e644305b119f2ed6e11ed4dbc85a2c0d4",
-    "zoer-plugin-cli-0.1.0.tgz": "f270e79e03fd7cd2e3ef6798a168adf2bd8ed2c33fff301405798414cd6973b2",
-    "zoer-plugin-contracts-0.1.0.tgz": "41b93759ed737e69a8f5334211f9d22eede0a72a4a9a3b78045f1b07c4a9ec88",
-    "zoer-plugin-sdk-0.1.0.tgz": "961a3cb657b57c0281095c8da5b102d551206c7d69466c343555279ecfd5a386",
-    "zoer-plugin-ui-0.1.0.tgz": "e100f880b91a81f01e5e571333bb6fbe575cacc84da4aee8509a81fbc70a92cf"
+    "zoer-api-types-0.2.0.tgz": "464d66d3431c6faa1415000baed8a2cfb3c3e30abd3a007ae9602865648d0dd0",
+    "zoer-plugin-cli-0.2.0.tgz": "5d57d563aa2ff2fb018884b48175c92bf96edb8c5591ffe06e84f0c4d16c8e13",
+    "zoer-plugin-contracts-0.2.0.tgz": "b24ef00324730dca6fda1e903d9b2859ea6cd4ee21944875ee444438be4728e0",
+    "zoer-plugin-sdk-0.2.0.tgz": "f8814ce01eb399ce01fbad7cec5cd343803a3fbedd28c7b31f3131d529269003",
+    "zoer-plugin-ui-0.2.0.tgz": "300035f58f52f5dc2b3b5a23d3e454d4a43eb8cee08ca1ff85ea83bd87a15bdd"
   }
 }

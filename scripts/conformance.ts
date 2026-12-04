@@ -3,8 +3,7 @@
  * Static conformance of each plugin's native UI against the host and its own manifest:
  *
  * - every bridge method the UI calls (`host.request("<method>", ...)`) is one the Zoer host
- *   serves: the list `@zoer/api-types` exports when the SDK ships it, otherwise the
- *   snapshot in scripts/conformance/host-bridge-methods.json (reported as a gap);
+ *   serves (`NATIVE_BRIDGE_METHODS` / `isNativeBridgeMethod` from `@zoer/api-types`);
  * - every `action` / `action.request` names an action of the manifest, and `action`
  *   (which runs without an approval card) only names read or local_write actions;
  * - every `endpoints.*` alias is declared in `requiredEndpoints`.
@@ -14,18 +13,14 @@
 import { readdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, relative } from "node:path";
-import * as apiTypes from "@zoer/api-types";
+import { NATIVE_BRIDGE_METHODS, isNativeBridgeMethod } from "@zoer/api-types";
 import { listPlugins, loadPlugin, repoRoot, type PluginInfo } from "./lib/plugins";
 
-interface HostBridge { methods: Set<string>; prefixes: string[]; source: string }
+interface HostBridge { isServed(method: string): boolean; source: string }
 
+/** The host's bridge methods as `@zoer/api-types` publishes them (PluginDashboard core methods + bridge modules). */
 export async function hostBridge(): Promise<HostBridge> {
-  const shipped = apiTypes as unknown as { NATIVE_BRIDGE_METHODS?: readonly string[]; NATIVE_BRIDGE_METHOD_PREFIXES?: readonly string[] };
-  if (Array.isArray(shipped.NATIVE_BRIDGE_METHODS)) {
-    return { methods: new Set(shipped.NATIVE_BRIDGE_METHODS), prefixes: [...(shipped.NATIVE_BRIDGE_METHOD_PREFIXES ?? [])], source: "@zoer/api-types NATIVE_BRIDGE_METHODS" };
-  }
-  const snapshot = JSON.parse(await readFile(join(repoRoot, "scripts/conformance/host-bridge-methods.json"), "utf8")) as { methods: string[]; prefixes: string[]; zoerCommit: string };
-  return { methods: new Set(snapshot.methods), prefixes: snapshot.prefixes, source: `snapshot scripts/conformance/host-bridge-methods.json (Zoer ${snapshot.zoerCommit}; the SDK does not export the host's bridge list yet)` };
+  return { isServed: isNativeBridgeMethod, source: `@zoer/api-types NATIVE_BRIDGE_METHODS (${NATIVE_BRIDGE_METHODS.length} methods)` };
 }
 
 async function sources(dir: string): Promise<string[]> {
@@ -51,7 +46,7 @@ export async function checkConformance(plugin: PluginInfo, bridge?: HostBridge):
     const code = await readFile(file, "utf8");
     const at = (index: number) => `${relative(repoRoot, file)}:${code.slice(0, index).split("\n").length}`;
     for (const call of bridgeCalls(code)) {
-      if (!host.methods.has(call.method) && !host.prefixes.some(prefix => call.method.startsWith(prefix))) problems.push(`${at(call.index)}: bridge method ${call.method} is not served by the Zoer host`);
+      if (!host.isServed(call.method)) problems.push(`${at(call.index)}: bridge method ${call.method} is not served by the Zoer host`);
       if (call.method === "action" || call.method === "action.request") {
         const id = /\bactionId:\s*(["'])([^"']+)\1/.exec(call.body)?.[2];
         if (!id) { problems.push(`${at(call.index)}: ${call.method} must name its actionId as a string literal`); continue; }

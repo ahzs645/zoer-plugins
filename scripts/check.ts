@@ -9,7 +9,7 @@
 import { relative } from "node:path";
 import { buildPlugin } from "./build-plugin";
 import { checkConformance, hostBridge } from "./conformance";
-import { listPlugins, loadPlugin, packageCheckCommand, repoRoot, runCli } from "./lib/plugins";
+import { listPlugins, loadPlugin, repoRoot, runCli } from "./lib/plugins";
 import { checkSdkSource } from "./sdk-source";
 
 const ids = process.argv.slice(2);
@@ -26,7 +26,7 @@ for (const plugin of plugins) {
     if (plugin.packageJson.version !== plugin.manifest.version) throw new Error(`package.json version ${plugin.packageJson.version} differs from manifest version ${plugin.manifest.version}`);
     const built = await buildPlugin(plugin);
     const packageDir = relative(repoRoot, built.output);
-    await runCli([packageCheckCommand(plugin), packageDir], { quiet: true });
+    await runCli(["test", packageDir], { quiet: true });
     const problems = await checkConformance(plugin, bridge);
     if (problems.length) throw new Error(problems.join("\n"));
     // Unsigned here; release.yml signs when the signing secrets are set.

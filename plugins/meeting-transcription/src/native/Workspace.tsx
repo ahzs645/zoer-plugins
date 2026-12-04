@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import Btn from "@zoer/plugin-ui/button";
-import { CheckboxField, InlineAlert, Modal, PageTabs, Select, StatusBadge, controlClass, fieldLabelClass, selectClass } from "@zoer/plugin-ui/controls";
+import { CheckboxField, Field, InlineAlert, Modal, PageTabs, Section, Select, StatusBadge, fieldLabelClass, selectClass } from "@zoer/plugin-ui/controls";
 import { PluginPage } from "@zoer/plugin-ui/workspace";
 import type { PluginEndpoint } from "@zoer/api-types";
 import type { Bridge } from "./bridge";
@@ -11,25 +11,6 @@ import { CANCELLABLE, MODELS, PAIRING_KEY, brokerOrigin, jobStatus, queuedLabel,
 const SECTIONS = [{ id: "queue", label: "Queue" }, { id: "setup", label: "Setup" }] as const;
 type Tab = (typeof SECTIONS)[number]["id"];
 const KEY = ["meeting-transcription"] as const;
-
-/** The host's card surface (components/ui/Section), which @zoer/plugin-ui does not type yet. */
-function Section({ title, count, description, children }: { title: string; count?: number; description?: string; children?: ReactNode }) {
-  return <section className="min-w-0 overflow-hidden rounded-lg border border-border-default bg-surface-primary">
-    <div className="flex min-h-10 items-start justify-between gap-3 px-3 pt-3 sm:px-4">
-      <div className="min-w-0">
-        <h2 className="flex items-center gap-1.5 text-[14px] font-semibold text-text-heading"><span className="truncate">{title}</span>{count != null && count > 0 && <span className="text-[12px] font-normal text-text-secondary">{count}</span>}</h2>
-        {description && <p className="mt-0.5 text-[13px] leading-5 text-text-secondary">{description}</p>}
-      </div>
-    </div>
-    {children != null && <div className="px-3 pb-3 pt-2 sm:px-4 sm:pb-4">{children}</div>}
-  </section>;
-}
-
-function TextInput({ label, value, onChange, type = "text", placeholder, min, max, autoComplete, required }: { label: string; value: string; onChange: (value: string) => void; type?: "text" | "url" | "password" | "number"; placeholder?: string; min?: number; max?: number; autoComplete?: string; required?: boolean }) {
-  return <label className={`block ${fieldLabelClass}`}>{label}
-    <input className={controlClass("default", "mt-1 w-full")} type={type} value={value} placeholder={placeholder} min={min} max={max} autoComplete={autoComplete} required={required} onChange={event => onChange(event.target.value)} />
-  </label>;
-}
 
 export default function Workspace({ bridge }: { bridge: Bridge }) {
   const client = useQueryClient();
@@ -135,9 +116,9 @@ function Connect({ bridge, close, connected }: { bridge: Bridge; close: () => vo
   };
   return <Modal onClose={close} title="Connect Societyer" fit>
     <form className="space-y-4" onSubmit={event => { event.preventDefault(); void submit(); }}>
-      <TextInput label="Workspace name" value={name} onChange={setName} required />
-      <TextInput label="Transcription broker endpoint" value={url} onChange={setUrl} type="url" placeholder="https://…workers.dev/meeting-transcription" required />
-      <TextInput label="Processor pairing key" value={key} onChange={setKey} type="password" autoComplete="off" required />
+      <Field label="Workspace name" value={name} onChange={setName} required />
+      <Field label="Transcription broker endpoint" value={url} onChange={setUrl} type="url" placeholder="https://…workers.dev/meeting-transcription" required />
+      <Field label="Processor pairing key" value={key} onChange={setKey} type="password" autoComplete="off" required />
       <CheckboxField checked={allow} onChange={setAllow} label="Allow processing of recordings explicitly queued in this workspace, including private meeting sections." />
       {error && <p role="alert" className="text-sm text-status-error">{error}</p>}
       <Btn type="submit" loading={busy} disabled={!allow || !key || !url || !name}>Connect</Btn>
@@ -157,15 +138,15 @@ function ProcessorSettings({ state, busy, onSave }: { state: State; busy: boolea
       <label className={fieldLabelClass}>Model
         <Select className={selectClass("default", "mt-1 w-full")} value={settings.model} onChange={event => update("model", event.target.value)}>{MODELS.map(model => <option key={model} disabled={Boolean(capabilities?.models && !capabilities.models.includes(model))}>{model}</option>)}</Select>
       </label>
-      <TextInput label="Language (auto or language code)" value={settings.language} onChange={value => update("language", value)} />
+      <Field label="Language (auto or language code)" value={settings.language} onChange={value => update("language", value)} />
       <label className={fieldLabelClass}>Device
         <Select className={selectClass("default", "mt-1 w-full")} value={settings.device} onChange={event => update("device", event.target.value as Settings["device"])}><option value="cpu">CPU</option><option value="cuda" disabled={!capabilities?.cuda}>CUDA GPU</option></Select>
       </label>
-      <TextInput label="Batch size" type="number" min={1} max={32} value={String(settings.batchSize)} onChange={value => update("batchSize", Number(value))} />
+      <Field label="Batch size" type="number" min={1} max={32} value={String(settings.batchSize)} onChange={value => update("batchSize", Number(value))} />
       <div className="sm:col-span-2"><CheckboxField checked={settings.diarize} disabled={!capabilities?.diarization} onChange={value => update("diarize", value)} label="Identify speakers automatically" description="Requires worker setup; at most one hour on this worker." /></div>
       {settings.diarize && <>
-        <TextInput label="Minimum speakers (optional)" type="number" min={1} max={32} value={String(settings.minSpeakers ?? "")} onChange={value => update("minSpeakers", optionalCount(value))} />
-        <TextInput label="Maximum speakers (optional)" type="number" min={1} max={32} value={String(settings.maxSpeakers ?? "")} onChange={value => update("maxSpeakers", optionalCount(value))} />
+        <Field label="Minimum speakers (optional)" type="number" min={1} max={32} value={String(settings.minSpeakers ?? "")} onChange={value => update("minSpeakers", optionalCount(value))} />
+        <Field label="Maximum speakers (optional)" type="number" min={1} max={32} value={String(settings.maxSpeakers ?? "")} onChange={value => update("maxSpeakers", optionalCount(value))} />
       </>}
       <p className="text-xs text-text-secondary sm:col-span-2">Changes apply to new jobs. Queued jobs keep the settings selected when they were submitted. Zoer asks you to approve each change before it is sent to Societyer.</p>
       <div><Btn type="submit" loading={busy}>Save defaults</Btn></div>

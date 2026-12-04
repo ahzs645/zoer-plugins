@@ -83,4 +83,4 @@ The root `package.json` `overrides` block is the one place that decides it. Ever
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The SDK tarballs in `vendor/sdk` (and the `sdk-v*` release assets) are Zoer's `sdk/` packages, also MIT, copyright the Zoer authors; they carry no LICENSE file of their own, so `vendor/sdk/SOURCE.json` records it and this repository's LICENSE has the same text.

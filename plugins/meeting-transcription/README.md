@@ -11,7 +11,7 @@ A Zoer workspace for Societyer’s transcription queue and settings, with a sepa
   - `transcription.cancel` (external write): cancels one job. Zoer asks you to approve it.
 - **Screens** are a native workspace (`src/native`, built to `native/index.js` and `native/style.css`) using Zoer’s shared controls.
 
-`networkAllowlist` lists only `workers.dev` because Zoer currently requires a non-empty allowlist for any `network-egress` action; the plugin makes no request outside its endpoints. Drop the entry once Zoer accepts endpoint-only egress.
+The manifest has no `networkAllowlist`: the actions' `network-egress` reaches only the user's `workspace` endpoints, through `runWorker()`'s `context.network.fetch`.
 
 ## Setup
 

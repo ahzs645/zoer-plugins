@@ -22,7 +22,7 @@
 import { join, relative } from "node:path";
 import { buildPlugin } from "./build-plugin";
 import { checkConformance } from "./conformance";
-import { listPlugins, loadPlugin, packageCheckCommand, repoRoot, runCli, type PluginInfo } from "./lib/plugins";
+import { listPlugins, loadPlugin, repoRoot, runCli, type PluginInfo } from "./lib/plugins";
 import { runPythonTests } from "./python-tests";
 import { scaffoldPlugin } from "./lib/scaffold";
 
@@ -83,7 +83,7 @@ switch (second) {
     break;
   case "conformance": {
     await build(plugin);
-    await runCli([packageCheckCommand(plugin), packageDir]);
+    await runCli(["test", packageDir]);
     const problems = await checkConformance(plugin);
     for (const problem of problems) console.error(`error: ${problem}`);
     if (problems.length) process.exit(1);

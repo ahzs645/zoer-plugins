@@ -1,18 +1,17 @@
 import { describe, expect, test } from "bun:test";
 import { runWorker, type RunnerRequest, type WorkerLineTransport } from "@zoer/plugin-sdk";
 import { transcriptionAction } from "../src/broker";
-import { networkClient } from "../src/worker-network";
 
 const endpoint = { id: "ep_1", origin: "https://broker.account.workers.dev", label: "Board", generation: "gen-1" };
 function request(actionId: string, input: Record<string, unknown>, endpoints = [endpoint]): RunnerRequest {
   return {
     protocolVersion: "1", kind: "integration-action",
     plugin: { id: "meeting-transcription", version: "0.2.0" }, action: { id: actionId }, run: { id: "run-1" }, input,
-    grants: { capabilities: ["network-egress"], databases: [], network: { ticket: "net-1", allowedHosts: ["workers.dev"], maxRequests: 1, endpoints: [{ alias: "workspace", endpoints }] } },
+    grants: { capabilities: ["network-egress"], databases: [], network: { ticket: "net-1", allowedHosts: [], maxRequests: 1, endpoints: [{ alias: "workspace", endpoints }] } },
   } as RunnerRequest;
 }
 
-/** Runs the real worker wiring (runWorker + network client on one transport) against a fake host. */
+/** Runs the worker through runWorker (and its network.fetch) against a fake host. */
 async function run(req: RunnerRequest, answer: (call: any) => { ok: boolean; result?: unknown; error?: unknown }) {
   const inbound: unknown[] = [req];
   const calls: any[] = [];
@@ -24,7 +23,7 @@ async function run(req: RunnerRequest, answer: (call: any) => { ok: boolean; res
       else written.push(value);
     },
   };
-  await runWorker(context => transcriptionAction(networkClient(transport, context.request))(context), transport);
+  await runWorker(transcriptionAction, transport);
   return { calls, result: written[0], body: calls[0] ? JSON.parse(Buffer.from(calls[0].input.bodyBase64, "base64").toString()) : undefined };
 }
 const reply = (status: number, body: unknown) => ({ ok: true, result: { status, headers: {}, bodyBase64: Buffer.from(typeof body === "string" ? body : JSON.stringify(body)).toString("base64") } });
@@ -36,7 +35,7 @@ describe("meeting-transcription worker", () => {
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({ method: "network.fetch", input: {
       ticket: "net-1", url: "https://broker.account.workers.dev/meeting-transcription", method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
+      headers: { accept: "application/json", "content-type": "application/json" },
       auth: { type: "endpoint", endpointId: "ep_1", generation: "gen-1" },
     } });
     expect(calls[0].input.headers.authorization).toBeUndefined();

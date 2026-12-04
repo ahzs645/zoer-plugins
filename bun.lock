@@ -10,8 +10,8 @@
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
         "@typescript/native-preview": "7.0.0-dev.20260707.2",
-        "@zoer/api-types": "0.1.0",
-        "@zoer/plugin-cli": "0.1.0",
+        "@zoer/api-types": "0.2.0",
+        "@zoer/plugin-cli": "0.2.0",
         "es-module-lexer": "^2.3.1",
         "postcss": "^8.5.6",
         "tailwindcss": "^4.3.3",
@@ -22,23 +22,23 @@
       "name": "@zoer-plugins/hub-explorer",
       "version": "0.1.1",
       "dependencies": {
-        "@zoer/plugin-sdk": "0.1.0",
+        "@zoer/plugin-sdk": "0.2.0",
       },
     },
     "plugins/hugging-face": {
       "name": "@zoer-plugins/hugging-face",
       "version": "1.0.3",
       "devDependencies": {
-        "@zoer/plugin-contracts": "0.1.0",
+        "@zoer/plugin-contracts": "0.2.0",
       },
     },
     "plugins/meeting-transcription": {
       "name": "@zoer-plugins/meeting-transcription",
       "version": "0.2.0",
       "dependencies": {
-        "@zoer/api-types": "0.1.0",
-        "@zoer/plugin-sdk": "0.1.0",
-        "@zoer/plugin-ui": "0.1.0",
+        "@zoer/api-types": "0.2.0",
+        "@zoer/plugin-sdk": "0.2.0",
+        "@zoer/plugin-ui": "0.2.0",
         "lucide-react": "^1.71.0",
       },
       "devDependencies": {
@@ -49,11 +49,11 @@
     },
   },
   "overrides": {
-    "@zoer/api-types": "file:vendor/sdk/zoer-api-types-0.1.0.tgz",
-    "@zoer/plugin-cli": "file:vendor/sdk/zoer-plugin-cli-0.1.0.tgz",
-    "@zoer/plugin-contracts": "file:vendor/sdk/zoer-plugin-contracts-0.1.0.tgz",
-    "@zoer/plugin-sdk": "file:vendor/sdk/zoer-plugin-sdk-0.1.0.tgz",
-    "@zoer/plugin-ui": "file:vendor/sdk/zoer-plugin-ui-0.1.0.tgz",
+    "@zoer/api-types": "file:vendor/sdk/zoer-api-types-0.2.0.tgz",
+    "@zoer/plugin-cli": "file:vendor/sdk/zoer-plugin-cli-0.2.0.tgz",
+    "@zoer/plugin-contracts": "file:vendor/sdk/zoer-plugin-contracts-0.2.0.tgz",
+    "@zoer/plugin-sdk": "file:vendor/sdk/zoer-plugin-sdk-0.2.0.tgz",
+    "@zoer/plugin-ui": "file:vendor/sdk/zoer-plugin-ui-0.2.0.tgz",
   },
   "packages": {
     "@alloc/quick-lru": ["@alloc/quick-lru@5.3.0", "", {}, "sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA=="],
@@ -132,15 +132,15 @@
 
     "@zoer-plugins/meeting-transcription": ["@zoer-plugins/meeting-transcription@workspace:plugins/meeting-transcription"],
 
-    "@zoer/api-types": ["@zoer/api-types@vendor/sdk/zoer-api-types-0.1.0.tgz", {}, "sha512-usy7RqEBx/z7KFYfX6EE0sv0OlJxG6zagvCNJ+voAGvfEqxIhQZEpru/IlUcOvx1+ucto+S1gazN+rjYngWy0g=="],
+    "@zoer/api-types": ["@zoer/api-types@vendor/sdk/zoer-api-types-0.2.0.tgz", {}, "sha512-m1Tvhdc2vOONHiUYLsz+82MCg6zTaYXgBxvB0y+CFCqhq7KKXFXE8du/wh26QK5wblmNAaAJfwalStBxv01wrQ=="],
 
-    "@zoer/plugin-cli": ["@zoer/plugin-cli@vendor/sdk/zoer-plugin-cli-0.1.0.tgz", { "dependencies": { "@zoer/plugin-contracts": "0.1.0", "@zoer/plugin-sdk": "0.1.0" }, "bin": { "zoer-plugin": "./src/cli.ts" } }, "sha512-sDjueCDgIZlxZzOb6lSesGZK+M8WzSR93dp57KXU3npRHJQjGy2djN+RQ+ATtP2+LsU2fG7LaZFofH1jScdd+Q=="],
+    "@zoer/plugin-cli": ["@zoer/plugin-cli@vendor/sdk/zoer-plugin-cli-0.2.0.tgz", { "dependencies": { "@zoer/plugin-contracts": "0.2.0", "@zoer/plugin-sdk": "0.2.0" }, "bin": { "zoer-plugin": "./src/cli.ts" } }, "sha512-nD5q/MLkYNMvDRv2gOOMpoCe7fFp8YzK/b8u9dm/ILW/0hprMHkMJsHLNu/Ycx5biq6Q5imGFOSpFVZ6fm1e3w=="],
 
-    "@zoer/plugin-contracts": ["@zoer/plugin-contracts@vendor/sdk/zoer-plugin-contracts-0.1.0.tgz", { "dependencies": { "@zoer/api-types": "0.1.0", "ajv": "^8.20.0" } }, "sha512-eCb0UG+VQAXaoY6VM9Jf7Ig1HxqsnQXhx/CRIikcYokNMnDCZOcrXLtDquRXk5WYCdh63W1mIOa3rMdWSg3alg=="],
+    "@zoer/plugin-contracts": ["@zoer/plugin-contracts@vendor/sdk/zoer-plugin-contracts-0.2.0.tgz", { "dependencies": { "@zoer/api-types": "0.2.0", "ajv": "^8.20.0" } }, "sha512-eEPKOa5ZZJING28wNpyFO+WUioK/Q4YirC+W9q3cieihifRwKLqO8sC2rfDla+vdIWqDQPVWu79pbHRpBTPA+Q=="],
 
-    "@zoer/plugin-sdk": ["@zoer/plugin-sdk@vendor/sdk/zoer-plugin-sdk-0.1.0.tgz", { "dependencies": { "@zoer/api-types": "0.1.0", "@zoer/plugin-contracts": "0.1.0" } }, "sha512-S9SX09Xali1Vyz2vFVv1nl+j6LcyZH7x3Ezz6CNBa96E6rSwoovRYk/XpAUjzC1W7tqZH/Dwf8R1V8hqIEZ5NA=="],
+    "@zoer/plugin-sdk": ["@zoer/plugin-sdk@vendor/sdk/zoer-plugin-sdk-0.2.0.tgz", { "dependencies": { "@zoer/api-types": "0.2.0", "@zoer/plugin-contracts": "0.2.0" } }, "sha512-AttBdZ2KdiwNnx3Hc+a688uO956xHBucPFIkhU/ivyw3X2kxqjSy1aNzkMZ/7tyMANlWQ2KLutVnXjsspZHemw=="],
 
-    "@zoer/plugin-ui": ["@zoer/plugin-ui@vendor/sdk/zoer-plugin-ui-0.1.0.tgz", { "peerDependencies": { "@types/react": ">=19" } }, "sha512-q1zexWezG9FwICeU3FwkXJxjy6p0yZqUCKfRjtmi4TL+gGJ/Cd8OUu2IE642sRhOrJnug4Felp1Ud0iH8u5GiQ=="],
+    "@zoer/plugin-ui": ["@zoer/plugin-ui@vendor/sdk/zoer-plugin-ui-0.2.0.tgz", { "peerDependencies": { "@types/react": ">=19" } }, "sha512-ghYsUDid2igeWpFoa7dLc8GkoqKiN7QDNg3/0rR+nI0wmf98tMQtAUULcUdRpd8armd/s6ZfuLWO/Z8M/7AeJA=="],
 
     "ajv": ["ajv@8.20.0", "", { "dependencies": { "fast-deep-equal": "^3.1.3", "fast-uri": "^3.0.1", "json-schema-traverse": "^1.0.0", "require-from-string": "^2.0.2" } }, "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA=="],
 

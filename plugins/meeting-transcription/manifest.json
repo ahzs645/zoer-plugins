@@ -10,9 +10,6 @@
     "permissions": [
       "workspace:native"
     ],
-    "networkAllowlist": [
-      "workers.dev"
-    ],
     "requiredEndpoints": [
       {
         "alias": "workspace",

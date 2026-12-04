@@ -85,9 +85,3 @@ export async function runCli(args: string[], options: { cwd?: string; quiet?: bo
   return stdout;
 }
 
-/**
- * `zoer-plugin test` (validation plus "every isolated handler exists") for integration
- * packages. SDK 0.1.0's `test` reads `manifest.integration.actions` unguarded and crashes on
- * declarative ai-provider packages, which have no actions, so those get `validate`.
- */
-export const packageCheckCommand = (plugin: PluginInfo) => plugin.manifest.integration ? "test" : "validate";

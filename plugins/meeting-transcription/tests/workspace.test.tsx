@@ -8,11 +8,13 @@ const pass = ({ children }: { children?: ReactNode }) => <>{children}</>;
 mock.module("@zoer/plugin-ui/button", () => ({ default: ({ children }: { children: ReactNode }) => <button>{children}</button> }));
 mock.module("@zoer/plugin-ui/controls", () => ({
   CheckboxField: ({ label }: { label: string }) => <label>{label}</label>,
+  Field: ({ label }: { label: string }) => <label>{label}</label>,
+  Section: ({ title, description, children }: { title?: ReactNode; description?: ReactNode; children?: ReactNode }) => <section><h2>{title}</h2>{description}{children}</section>,
   InlineAlert: ({ error }: { error: unknown }) => <p role="alert">{String(error)}</p>,
   Modal: pass, Select: ({ children }: { children?: ReactNode }) => <select>{children}</select>,
   PageTabs: ({ tabs }: { tabs: readonly { label: string }[] }) => <nav>{tabs.map(tab => tab.label).join(" ")}</nav>,
   StatusBadge: ({ children }: { children: ReactNode }) => <span>{children}</span>,
-  controlClass: () => "", selectClass: () => "", fieldLabelClass: "",
+  selectClass: () => "", fieldLabelClass: "",
 }));
 mock.module("@zoer/plugin-ui/workspace", () => ({
   PluginPage: ({ title, tabs, primary, children }: { title: string; tabs?: ReactNode; primary?: ReactNode; children: ReactNode }) => <main><h1>{title}</h1>{tabs}{primary}{children}</main>,

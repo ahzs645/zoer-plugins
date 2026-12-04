@@ -112,6 +112,7 @@ async function vendor(sdkDir: string) {
       commit: git(["rev-parse", "HEAD"]) || "unknown",
       dirty: git(["status", "--porcelain", "--", "."]) !== "",
       packer: existsSync(packer) ? "sdk/scripts/pack-release.ts" : "bun pm pack",
+      license: "MIT, Copyright (c) the Zoer authors (Zoer's sdk/). The tarballs carry no LICENSE file; the same MIT text is this repository's LICENSE.",
       files: Object.fromEntries(await Promise.all(files.map(async file => [file, createHash("sha256").update(await readFile(join(vendorDir, file))).digest("hex")]))),
     };
     await writeFile(join(vendorDir, "SOURCE.json"), `${JSON.stringify(source, null, 2)}\n`);
