@@ -70,7 +70,7 @@ bun run plugin new <id>           # scaffold a plugin that follows the conventio
 1. Bump `version` in `plugins/<id>/manifest.json` and `plugins/<id>/package.json`, commit, and run `bun run check <id>`.
 2. Tag and push: `git tag <id>-v<version> && git push origin <id>-v<version>`.
 3. `release.yml` checks the tag against both versions, tests and builds that plugin, signs it when `ZOER_PLUGIN_SIGNING_KEY` and `ZOER_PLUGIN_KEY_ID` are set (otherwise it warns and publishes unsigned), and creates the release with `<id>-<version>.zip` and `zoer-plugin.json`. Releases are not marked "latest", because one repository carries many plugins.
-4. In Zoer, install from repository `ahzs645/zoer-plugins` with the tag `<id>-v<version>`. Always give the tag.
+4. In Zoer, install from repository `ahzs645/zoer-plugins` with the plugin id (Zoer picks that plugin's newest `<id>-v*` release, and its update checker follows the same tags) or with an exact tag. Zoer's Repos → Plugin builds and Git installs expect one plugin per repository, so use releases or `dev` for plugins from this repository.
 
 ## Where the SDK comes from
 
