@@ -49,11 +49,11 @@
     },
   },
   "overrides": {
-    "@zoer/api-types": "file:vendor/sdk/zoer-api-types-0.2.0.tgz",
-    "@zoer/plugin-cli": "file:vendor/sdk/zoer-plugin-cli-0.2.0.tgz",
-    "@zoer/plugin-contracts": "file:vendor/sdk/zoer-plugin-contracts-0.2.0.tgz",
-    "@zoer/plugin-sdk": "file:vendor/sdk/zoer-plugin-sdk-0.2.0.tgz",
-    "@zoer/plugin-ui": "file:vendor/sdk/zoer-plugin-ui-0.2.0.tgz",
+    "@zoer/api-types": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-api-types-0.2.0.tgz",
+    "@zoer/plugin-cli": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-cli-0.2.0.tgz",
+    "@zoer/plugin-contracts": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-contracts-0.2.0.tgz",
+    "@zoer/plugin-sdk": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-sdk-0.2.0.tgz",
+    "@zoer/plugin-ui": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-ui-0.2.0.tgz",
   },
   "packages": {
     "@alloc/quick-lru": ["@alloc/quick-lru@5.3.0", "", {}, "sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA=="],
@@ -132,15 +132,15 @@
 
     "@zoer-plugins/meeting-transcription": ["@zoer-plugins/meeting-transcription@workspace:plugins/meeting-transcription"],
 
-    "@zoer/api-types": ["@zoer/api-types@vendor/sdk/zoer-api-types-0.2.0.tgz", {}, "sha512-m1Tvhdc2vOONHiUYLsz+82MCg6zTaYXgBxvB0y+CFCqhq7KKXFXE8du/wh26QK5wblmNAaAJfwalStBxv01wrQ=="],
+    "@zoer/api-types": ["@zoer/api-types@https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-api-types-0.2.0.tgz", {}, "sha512-m1Tvhdc2vOONHiUYLsz+82MCg6zTaYXgBxvB0y+CFCqhq7KKXFXE8du/wh26QK5wblmNAaAJfwalStBxv01wrQ=="],
 
-    "@zoer/plugin-cli": ["@zoer/plugin-cli@vendor/sdk/zoer-plugin-cli-0.2.0.tgz", { "dependencies": { "@zoer/plugin-contracts": "0.2.0", "@zoer/plugin-sdk": "0.2.0" }, "bin": { "zoer-plugin": "./src/cli.ts" } }, "sha512-nD5q/MLkYNMvDRv2gOOMpoCe7fFp8YzK/b8u9dm/ILW/0hprMHkMJsHLNu/Ycx5biq6Q5imGFOSpFVZ6fm1e3w=="],
+    "@zoer/plugin-cli": ["@zoer/plugin-cli@https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-cli-0.2.0.tgz", { "dependencies": { "@zoer/plugin-contracts": "0.2.0", "@zoer/plugin-sdk": "0.2.0" }, "bin": { "zoer-plugin": "./src/cli.ts" } }, "sha512-nD5q/MLkYNMvDRv2gOOMpoCe7fFp8YzK/b8u9dm/ILW/0hprMHkMJsHLNu/Ycx5biq6Q5imGFOSpFVZ6fm1e3w=="],
 
-    "@zoer/plugin-contracts": ["@zoer/plugin-contracts@vendor/sdk/zoer-plugin-contracts-0.2.0.tgz", { "dependencies": { "@zoer/api-types": "0.2.0", "ajv": "^8.20.0" } }, "sha512-eEPKOa5ZZJING28wNpyFO+WUioK/Q4YirC+W9q3cieihifRwKLqO8sC2rfDla+vdIWqDQPVWu79pbHRpBTPA+Q=="],
+    "@zoer/plugin-contracts": ["@zoer/plugin-contracts@https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-contracts-0.2.0.tgz", { "dependencies": { "@zoer/api-types": "0.2.0", "ajv": "^8.20.0" } }, "sha512-eEPKOa5ZZJING28wNpyFO+WUioK/Q4YirC+W9q3cieihifRwKLqO8sC2rfDla+vdIWqDQPVWu79pbHRpBTPA+Q=="],
 
-    "@zoer/plugin-sdk": ["@zoer/plugin-sdk@vendor/sdk/zoer-plugin-sdk-0.2.0.tgz", { "dependencies": { "@zoer/api-types": "0.2.0", "@zoer/plugin-contracts": "0.2.0" } }, "sha512-AttBdZ2KdiwNnx3Hc+a688uO956xHBucPFIkhU/ivyw3X2kxqjSy1aNzkMZ/7tyMANlWQ2KLutVnXjsspZHemw=="],
+    "@zoer/plugin-sdk": ["@zoer/plugin-sdk@https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-sdk-0.2.0.tgz", { "dependencies": { "@zoer/api-types": "0.2.0", "@zoer/plugin-contracts": "0.2.0" } }, "sha512-AttBdZ2KdiwNnx3Hc+a688uO956xHBucPFIkhU/ivyw3X2kxqjSy1aNzkMZ/7tyMANlWQ2KLutVnXjsspZHemw=="],
 
-    "@zoer/plugin-ui": ["@zoer/plugin-ui@vendor/sdk/zoer-plugin-ui-0.2.0.tgz", { "peerDependencies": { "@types/react": ">=19" } }, "sha512-ghYsUDid2igeWpFoa7dLc8GkoqKiN7QDNg3/0rR+nI0wmf98tMQtAUULcUdRpd8armd/s6ZfuLWO/Z8M/7AeJA=="],
+    "@zoer/plugin-ui": ["@zoer/plugin-ui@https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-ui-0.2.0.tgz", { "peerDependencies": { "@types/react": ">=19" } }, "sha512-ghYsUDid2igeWpFoa7dLc8GkoqKiN7QDNg3/0rR+nI0wmf98tMQtAUULcUdRpd8armd/s6ZfuLWO/Z8M/7AeJA=="],
 
     "ajv": ["ajv@8.20.0", "", { "dependencies": { "fast-deep-equal": "^3.1.3", "fast-uri": "^3.0.1", "json-schema-traverse": "^1.0.0", "require-from-string": "^2.0.2" } }, "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA=="],
 

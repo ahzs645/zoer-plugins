@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 # Extra private patterns for scripts/hygiene.ts (one regular expression per line).
 .hygiene.local
+vendor/sdk/

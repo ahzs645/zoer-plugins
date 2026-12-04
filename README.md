@@ -14,7 +14,6 @@ Plugins for Zoer, each released on its own as a GitHub Release `<plugin-id>-v<ve
 package.json          one Bun workspace (plugins/*), Bun version, SDK overrides, root scripts
 bun.lock              committed; CI installs with --frozen-lockfile
 tsconfig.base.json    shared compiler options; tsconfig.json typechecks everything with tsgo
-vendor/sdk/           SDK tarballs until the sdk-v<version> release exists (SOURCE.json says where from)
 scripts/              the shared tooling: plugin CLI wrapper, builder, checks
 plugins/<id>/
   manifest.json       the plugin manifest; `id` equals the directory name
@@ -76,11 +75,11 @@ bun run plugin new <id>           # scaffold a plugin that follows the conventio
 
 The root `package.json` `overrides` block is the one place that decides it. Every `@zoer/*` dependency, in a plugin or inside the SDK, resolves through it and never through a registry; `bun run sdk check` (run by CI) fails otherwise.
 
-- Today it points at `file:vendor/sdk/zoer-<package>-<version>.tgz`, packed from a Zoer checkout with `bun run sdk vendor <zoer>/sdk` (it uses the checkout's `sdk/scripts/pack-release.ts` and records the commit in `vendor/sdk/SOURCE.json`).
-- After the SDK release `sdk-v<version>` exists in this repository, flip with `bun run sdk use release <version>`. It rewrites the five overrides to `https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v<version>/zoer-<package>-<version>.tgz` and runs `bun install` so `bun.lock` records the new integrity. Commit `package.json` and `bun.lock`, then delete `vendor/sdk`. `bun run sdk use vendor` flips back.
+- It points at the release assets `https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v<version>/zoer-<package>-<version>.tgz` (today `sdk-v0.2.0`, packed from Zoer commit 97bfb145); `bun.lock` records each tarball's integrity.
+- To test against an unreleased SDK, pack it from a Zoer checkout with `bun run sdk vendor <zoer>/sdk` (writes `vendor/sdk/` with a `SOURCE.json` naming the commit) and `bun run sdk use vendor`; switch back with `bun run sdk use release <version>`. Don't commit `vendor/sdk`.
 - Publishing the SDK release (from a Zoer checkout): `bun sdk/scripts/pack-release.ts --out out --base-url https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v<version>`, then attach `out/*` to a release `sdk-v<version>` of this repository. `release.yml` ignores `sdk-v*` tags.
 - A new SDK version: update the overrides (vendor or release) and every plugin's `@zoer/*` version together; `bun run sdk check` enforces one version.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The SDK tarballs in `vendor/sdk` (and the `sdk-v*` release assets) are Zoer's `sdk/` packages, also MIT, copyright the Zoer authors; they carry no LICENSE file of their own, so `vendor/sdk/SOURCE.json` records it and this repository's LICENSE has the same text.
+MIT, see [LICENSE](LICENSE). The SDK tarballs (the `sdk-v*` release assets) are Zoer's `sdk/` packages, also MIT, copyright the Zoer authors; they carry no LICENSE file of their own; this repository's LICENSE has the same text.

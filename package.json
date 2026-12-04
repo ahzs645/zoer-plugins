@@ -18,11 +18,11 @@
     "hygiene": "bun scripts/hygiene.ts"
   },
   "overrides": {
-    "@zoer/api-types": "file:vendor/sdk/zoer-api-types-0.2.0.tgz",
-    "@zoer/plugin-contracts": "file:vendor/sdk/zoer-plugin-contracts-0.2.0.tgz",
-    "@zoer/plugin-sdk": "file:vendor/sdk/zoer-plugin-sdk-0.2.0.tgz",
-    "@zoer/plugin-cli": "file:vendor/sdk/zoer-plugin-cli-0.2.0.tgz",
-    "@zoer/plugin-ui": "file:vendor/sdk/zoer-plugin-ui-0.2.0.tgz"
+    "@zoer/api-types": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-api-types-0.2.0.tgz",
+    "@zoer/plugin-contracts": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-contracts-0.2.0.tgz",
+    "@zoer/plugin-sdk": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-sdk-0.2.0.tgz",
+    "@zoer/plugin-cli": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-cli-0.2.0.tgz",
+    "@zoer/plugin-ui": "https://github.com/ahzs645/zoer-plugins/releases/download/sdk-v0.2.0/zoer-plugin-ui-0.2.0.tgz"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
