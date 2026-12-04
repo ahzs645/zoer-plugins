@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/ahzs645/brandkit.git",
+  "commit": "0b48ed761fac818ae94c43d64f013221a77c0e96",
+  "files": [
+    {
+      "source": "src/pack/format.js",
+      "file": "format.js",
+      "sha256": "f67f77101ca84591e8b898cba67f1e4d53242334b3cf7b3ed55efa71d6a55ec8"
+    },
+    {
+      "source": "src/pack/host.js",
+      "file": "host.js",
+      "sha256": "f18b5c0ac09ae945711f0c3490ae027ffcf7cb650cbe7a6daf92314eda77da23"
+    },
+    {
+      "source": "src/pack/host.d.ts",
+      "file": "host.d.ts",
+      "sha256": "c5bf6de72e13f7922fb74947ba9f95efce8db5472e410df954965ea4166bdbaf"
+    },
+    {
+      "source": "src/pack/archive-node.js",
+      "file": "archive-node.js",
+      "sha256": "44d0c7b480644058849651b4102648c7b27c952c6762dbefb8736ac1173e274c"
+    },
+    {
+      "source": "src/pack/archive-node.d.ts",
+      "file": "archive-node.d.ts",
+      "sha256": "8c8c24a8930fb0059513ee68b46d95a0ffb6026a2219b2d4657261f56aa0f873"
+    },
+    {
+      "source": "src/pack/catalog-cli.js",
+      "file": "catalog-cli.js",
+      "sha256": "e07ded9d7f31347bb7136716f034d2de9b489f031d7709ffd8fdf2360d4dba9c"
+    }
+  ]
+}

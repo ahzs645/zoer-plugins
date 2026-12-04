@@ -4,6 +4,7 @@ Plugins for Zoer, each released on its own as a GitHub Release `<plugin-id>-v<ve
 
 | Plugin | What it is |
 |---|---|
+| [`brandkit`](plugins/brandkit) | Brandkits: load brand pack ZIPs or public GitHub repositories into a per-person library and select brands in chat with `@brandkit`. Native workspace, isolated worker, chat references. |
 | [`home-assistant`](plugins/home-assistant) | Live entities, on/off controls and reviewed update installs for a Home Assistant on your network. Native workspace, isolated worker, `localNetwork` endpoint. |
 | [`hub-explorer`](plugins/hub-explorer) | Search Hugging Face models and datasets through Zoer's Hugging Face adapter. Isolated worker. |
 | [`hugging-face`](plugins/hugging-face) | The official `hf` CLI as an optional terminal tool on Zoer computers. Declarative `ai-provider` manifest, no code. |

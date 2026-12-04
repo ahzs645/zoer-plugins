@@ -1,0 +1,142 @@
+{
+  "id": "brandkit",
+  "name": "Brandkits",
+  "version": "0.2.0",
+  "author": "Zoer contributors",
+  "description": "Load brand pack ZIPs or public GitHub repositories into your own library, keep several brands and versions, and select them in chat with @brandkit.",
+  "type": "integration",
+  "integration": {
+    "apiVersion": "1",
+    "permissions": [
+      "workspace:catalog",
+      "workspace:native"
+    ],
+    "catalogScope": "user",
+    "chatReferences": [
+      {
+        "prefix": "brandkit",
+        "aliases": ["brandkits"],
+        "label": "Brandkits",
+        "recordKind": "brand",
+        "description": "Choose loaded brands, colours, fonts and assets",
+        "guidance": "Each selected brand is a loaded brand pack version: identity metadata, palette roles, typography, logo policy, USE.md, dependency notes and files. Apply its visual identity only to the work the user asked for. Read exact rules and assets with chat_read_reference_file, list files with chat_list_reference_files, and copy the brand ZIP to the computer with chat_copy_reference_to_workspace (no path). Keep several selected brands separate unless the user asks to combine them.",
+        "skill": "skills/zoer-brandkits.md"
+      }
+    ],
+    "networkAllowlist": [
+      "api.github.com",
+      "codeload.github.com"
+    ],
+    "workspace": {
+      "title": "Brandkits",
+      "icon": "puzzle",
+      "surfaceIds": [],
+      "native": {
+        "module": "native/index.js",
+        "style": "native/style.css"
+      }
+    },
+    "actions": [
+      {
+        "id": "brands.preview",
+        "title": "Preview brands in a ZIP",
+        "description": "Read an uploaded brand pack ZIP or repository snapshot from your Brandkits files and list the brands it contains. Nothing is saved.",
+        "effect": "read",
+        "approval": "never",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/brandkit.js"
+        },
+        "requiredCapabilities": [],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fileId"],
+          "properties": {
+            "fileId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,200}$", "title": "Uploaded ZIP" }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 120000,
+          "maxMemoryMb": 1024,
+          "maxOutputBytes": 1048576
+        },
+        "idempotent": true
+      },
+      {
+        "id": "brands.fetch-github",
+        "title": "Download a public GitHub repository",
+        "description": "Resolve a branch, tag or commit of a public github.com repository to a fixed commit, download that snapshot (at most 20 MiB) and keep it in your Brandkits files for preview. No credentials are used.",
+        "effect": "local_write",
+        "approval": "never",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/brandkit.js"
+        },
+        "requiredCapabilities": ["network-egress"],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repository"],
+          "properties": {
+            "repository": { "type": "string", "minLength": 3, "maxLength": 500, "title": "Repository" },
+            "ref": { "type": "string", "maxLength": 200, "title": "Branch, tag or commit" }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 180000,
+          "maxMemoryMb": 1024,
+          "maxOutputBytes": 33554432,
+          "maxNetworkRequests": 3,
+          "maxNetworkResponseBytes": 20971520
+        },
+        "idempotent": false
+      },
+      {
+        "id": "brands.import",
+        "title": "Load brands",
+        "description": "Add the chosen brands of an uploaded ZIP to your library, or finish moving brands from Zoer's former built-in library. Each brand keeps its files and a portable ZIP for chats.",
+        "effect": "local_write",
+        "approval": "never",
+        "execution": {
+          "kind": "isolated-process",
+          "handler": "worker/brandkit.js"
+        },
+        "requiredCapabilities": [],
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["keys"],
+          "properties": {
+            "fileId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,200}$", "title": "Uploaded ZIP" },
+            "keys": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "title": "Brands"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "label"],
+              "properties": {
+                "kind": { "type": "string", "enum": ["upload", "github", "bundled"] },
+                "label": { "type": "string", "maxLength": 200 },
+                "repository": { "type": "string", "maxLength": 500 },
+                "ref": { "type": "string", "maxLength": 200 },
+                "commit": { "type": "string", "maxLength": 40 }
+              }
+            }
+          }
+        },
+        "resourceLimits": {
+          "timeoutMs": 600000,
+          "maxMemoryMb": 1024,
+          "maxOutputBytes": 67108864
+        },
+        "idempotent": true
+      }
+    ]
+  }
+}

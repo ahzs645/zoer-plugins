@@ -18,6 +18,22 @@
         "typescript": "^5.7.0",
       },
     },
+    "plugins/brandkit": {
+      "name": "@zoer-plugins/brandkit",
+      "version": "0.2.0",
+      "dependencies": {
+        "@zoer/api-types": "0.3.0",
+        "@zoer/plugin-sdk": "0.3.0",
+        "@zoer/plugin-ui": "0.3.0",
+        "fflate": "^0.8.3",
+        "lucide-react": "^1.71.0",
+      },
+      "devDependencies": {
+        "@tanstack/react-query": "5.107.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+      },
+    },
     "plugins/home-assistant": {
       "name": "@zoer-plugins/home-assistant",
       "version": "0.2.0",
@@ -141,6 +157,8 @@
 
     "@typescript/native-preview-win32-x64": ["@typescript/native-preview-win32-x64@7.0.0-dev.20260707.2", "", { "os": "win32", "cpu": "x64" }, "sha512-DL4u27stv0fo71sVhOzHSwE+YMZsbBijVI+kg5dLDLilSH79WFTJ8RSQ46vJrCMt+Gjlv/JOZP1PuLJDfioYeQ=="],
 
+    "@zoer-plugins/brandkit": ["@zoer-plugins/brandkit@workspace:plugins/brandkit"],
+
     "@zoer-plugins/home-assistant": ["@zoer-plugins/home-assistant@workspace:plugins/home-assistant"],
 
     "@zoer-plugins/hub-explorer": ["@zoer-plugins/hub-explorer@workspace:plugins/hub-explorer"],
@@ -174,6 +192,8 @@
     "fast-deep-equal": ["fast-deep-equal@3.1.3", "", {}, "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q=="],
 
     "fast-uri": ["fast-uri@3.1.9", "", {}, "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ=="],
+
+    "fflate": ["fflate@0.8.3", "", {}, "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA=="],
 
     "graceful-fs": ["graceful-fs@4.2.12", "", {}, "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw=="],
 
